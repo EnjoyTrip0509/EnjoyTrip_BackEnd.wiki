@@ -33,14 +33,14 @@
 
 * Address
 
-  1. 시도 데이터 받아오기
+  1. 시도 리스트 받아오기
       * req uri: GET /address/sido
       * req:
-      * res: {sidos}
+      * res: [{sido_code, sido_name} ... ]
   2. 구군 데이터 받아오기
       * req uri: GET /address/sido/{sidoCode}
       * req:
-      * res: {guguns}
+      * res: [{gugun_code, gugn_name, sido_code} ... ]
 
 ***
 
@@ -49,4 +49,8 @@
   1. 위치 기반 관광지 검색 
       * req uri: GET /attraction/search
       * req: {sidoCode, contentTypeId, gugunCode}
-      * res: {attractions}
+      * res: [{id, title, addr1, first_image, latitude, longitude} ... ]
+  2. 관광지 상세 정보 조회
+      * req uri: GET /attraction/{contentId}
+      * req: 
+      * res: {id, title, addr1, first_image, latitude, longitude}
