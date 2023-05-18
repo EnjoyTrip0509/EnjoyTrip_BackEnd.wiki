@@ -57,6 +57,13 @@
       * status: 
         * 갱신 성공: status = 202
         * 사용 불가능한 토큰의 경우: status = 401
+  7. 회원 가입 시 아이디 중복 체크
+      * req uri: GET /user/checkId/{userid}
+      * req: 
+      * res: 
+        * 사용 가능한 아이디인 경우: { 0 }
+        * 이미 존재하는 아이디인 경우: { 1 }
+
 ***
 
 * Address
