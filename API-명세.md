@@ -3,7 +3,12 @@
   1. 로그인
       * req uri: POST /user/login
       * req: {id, password}
-      * res: {userInfo:{id, name, email, joindate, isAdmin}, access-token, refresh-token, message}
+      * res: 
+        * 로그인 성공 : 
+          { userInfo: {id, name, email, joindate, isAdmin}, access-token, refresh-token, 
+ message: "success" }
+        * 가입하지 않은 사용자 : { message: "fail" }
+        * 오류 : {userInfo:{id, name, email, joindate, isAdmin}, access-token, refresh-token, message}
   2. 회원가입
       * req uri: POST /user/join
       * req: {id, name, password, email}
