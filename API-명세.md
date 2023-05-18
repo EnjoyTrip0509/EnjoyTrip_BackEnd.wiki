@@ -29,6 +29,9 @@
         * body: {id} 
       * res: {access-token, message}
 
+
+***
+
 * Attraction
 
   1. 시도 데이터 받아오기
