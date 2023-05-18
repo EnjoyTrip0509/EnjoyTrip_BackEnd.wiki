@@ -37,7 +37,7 @@
       * req uri: GET /address/sido
       * req:
       * res: [{sido_code, sido_name} ... ]
-  2. 구군 데이터 받아오기
+  2. 구군 리스트 받아오기
       * req uri: GET /address/sido/{sidoCode}
       * req:
       * res: [{gugun_code, gugn_name, sido_code} ... ]
