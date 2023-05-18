@@ -3,7 +3,7 @@
   1. 로그인
       * req uri: POST /user/login
       * req: {id, password}
-      * res: {access-token, refresh-token, message}
+      * res: {userInfo:{id, name, email, joindate, isAdmin}, access-token, refresh-token, message}
   2. 회원가입
       * req uri: POST /user/join
       * req: {id, name, password, email}
