@@ -8,9 +8,9 @@
  message: "success" }
         * 사용자 정보가 없는 경우: { message: "fail" }
       * status: 
-        * 로그인 성공: status = 202
-        * 사용자 정보가 없는 경우: status = 202 
-        * 오류 발생: status = 500
+        * 로그인 성공: 202
+        * 사용자 정보가 없는 경우: 202 
+        * 오류 발생: 500
 
   2. 회원가입
       * req uri: POST /user/join
@@ -18,8 +18,8 @@
       * res: 
         * 회원가입 성공: { message: "success" }
       * status: 
-        * 회원가입 성공: status = 202
-        * 오류 발생: status = 500
+        * 회원가입 성공: 202
+        * 오류 발생: 500
 
   3. 로그아웃
       * req uri: GET /user/logout/{userid}
@@ -27,8 +27,8 @@
       * res:
         * 로그아웃 성공:  { message: "success" }
       * status: 
-        * 로그아웃 성공: status = 202
-        * 오류 발생: status = 500
+        * 로그아웃 성공: 202
+        * 오류 발생: 500
 
   4. 회원 정보 상세 조회
       * req uri: GET /user/info/{userid}
@@ -38,9 +38,9 @@
         * 조회 성공: {userInfo:{id, name, email, joinDate}, message: "success" }
         * 토큰이 만료된 경우: { message: "fail" }
       * status: 
-        * 조회 성공: status = 202
-        * 토큰이 만료된 경우: status = 401 
-        * 오류 발생: status = 500
+        * 조회 성공: 202
+        * 토큰이 만료된 경우: 401 
+        * 오류 발생: 500
 
   5. 회원 정보 수정 
       * req uri: PUT /user/modify
@@ -51,9 +51,9 @@
         * 수정 성공: {userInfo: {id, name, email, joinDate, isAdmin}, message: "success" }
         * 토큰이 만료된 경우: { message: "fail" }
       * status: 
-        * 수정 성공: status = 202
-        * 토큰이 만료된 경우: status = 401 
-        * 오류 발생: status = 500
+        * 수정 성공: 202
+        * 토큰이 만료된 경우: 401 
+        * 오류 발생: 500
 
   6. access token 재발급 
       * req uri: POST /user/refresh
@@ -63,16 +63,16 @@
       * res: 
         * 갱신 성공: {access-token, message}
       * status: 
-        * 갱신 성공: status = 202
-        * 사용 불가능한 토큰의 경우: status = 401
+        * 갱신 성공: 202
+        * 사용 불가능한 토큰의 경우: 401
 
   7. 회원 가입 시 아이디 중복 체크
       * req uri: GET /user/checkId/{userid}
       * req: 
         * header: {refresh-token}
-      * res: 
-        * 사용 가능한 아이디인 경우: { 0 }
-        * 이미 존재하는 아이디인 경우: { 1 }
+      * status: 
+        * 사용 가능한 아이디인 경우: 202
+        * 이미 존재하는 아이디인 경우: 409
 
   8. 회원 탈퇴
       * req uri: GET /user/delete/{userid}
@@ -81,9 +81,9 @@
         * 탈퇴 성공: { message: "success" }
         * 토큰이 만료된 경우: { message: "fail" }
       * status: 
-        * 탈퇴 성공: status = 202
-        * 토큰이 만료된 경우: status = 401 
-        * 오류 발생: status = 500
+        * 탈퇴 성공: 202
+        * 토큰이 만료된 경우: 401 
+        * 오류 발생: 500
 
 ***
 
