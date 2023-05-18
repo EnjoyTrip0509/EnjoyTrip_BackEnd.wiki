@@ -29,7 +29,8 @@
         * 오류 발생: status = 500
   4. 회원 정보 상세 조회
       * req uri: GET /user/info/{userid}
-      * req: 
+      * req:
+        * header: {refresh-token} 
       * res: 
         * 조회 성공: {userInfo:{id, name, email, joinDate}, message: "success" }
         * 토큰이 만료된 경우: { message: "fail" }
@@ -37,15 +38,17 @@
         * 조회 성공: status = 202
         * 토큰이 만료된 경우: status = 401 
         * 오류 발생: status = 500
-  5. 회원 정보 수정 (BE 수정 필요)
+  5. 회원 정보 수정 
       * req uri: PUT /user/modify
       * req: 
         * header: {access-token}
-        * body: {id, name, password, email} 
+        * body: {id, name, email, password} 
       * res: 
-        * 수정 성공: {userInfo, message}
+        * 수정 성공: {userInfo: {id, name, email, joinDate, isAdmin}, message: "success" }
+        * 토큰이 만료된 경우: { message: "fail" }
       * status: 
         * 수정 성공: status = 202
+        * 토큰이 만료된 경우: status = 401 
         * 오류 발생: status = 500
   6. access token 재발급 (BE 수정 필요)
       * req uri: POST /user/refresh
