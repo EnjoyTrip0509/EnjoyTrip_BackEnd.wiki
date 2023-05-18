@@ -36,11 +36,11 @@
   1. 시도 리스트 받아오기
       * req uri: GET /address/sido
       * req:
-      * res: [{sido_code, sido_name} ... ]
+      * res: [{sidoCode, sidoName} ... ]
   2. 구군 리스트 받아오기
       * req uri: GET /address/sido/{sidoCode}
       * req:
-      * res: [{gugun_code, gugn_name, sido_code} ... ]
+      * res: [{gugunCode, gugnName, sidoCode} ... ]
 
 ***
 
@@ -49,8 +49,8 @@
   1. 위치 기반 관광지 검색 
       * req uri: GET /attraction/search
       * req: {sidoCode, contentTypeId, gugunCode}
-      * res: [{id, title, addr1, first_image, latitude, longitude} ... ]
+      * res: [{contentId, contentTypeId, title, addr1, firstImage, latitude, longitude} ... ]
   2. 관광지 상세 정보 조회
       * req uri: GET /attraction/{contentId}
       * req: 
-      * res: {id, title, addr1, first_image, latitude, longitude}
+      * res: {contentId, contentTypeId, title, addr1, firstImage, latitude, longitude}
