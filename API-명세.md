@@ -17,7 +17,7 @@
       * req: 
       * res: {userInfo:{id, name, email, joinDate}, message}
   5. 회원 정보 수정 (BE 수정 필요)
-      * req uri: GET /user/modify
+      * req uri: PUT /user/modify
       * req: 
         * header: {access-token}
         * body: {id, name, password, email} 
@@ -28,3 +28,18 @@
         * header: {refresh-token}
         * body: {id} 
       * res: {access-token, message}
+
+* Attraction
+
+  1. 시도 데이터 받아오기
+      * req uri: GET /attraction/init
+      * req:
+      * res: {sidos}
+  2. 구군 데이터 받아오기 (BE 수정 필요)
+      * req uri: GET /attraction/gugun
+      * req: {sidoCode}
+      * res: {guguns}
+  3. 위치 기반 관광지 검색 
+      * req uri: GET /attraction/search
+      * req: {sidoCode, contentTypeId, gugunCode}
+      * res: {attractions}
