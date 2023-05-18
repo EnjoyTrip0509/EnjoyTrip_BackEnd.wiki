@@ -34,11 +34,11 @@
 
 * Attraction
 
-  1. 시도 데이터 받아오기
+  1. 시도 데이터 받아오기 (BE 수정 필요 - AddressController로 따로 뺄 예정)
       * req uri: GET /attraction/init
       * req:
       * res: {sidos}
-  2. 구군 데이터 받아오기 (BE 수정 필요)
+  2. 구군 데이터 받아오기 (BE 수정 필요 - AddressController로 따로 뺄 예정
       * req uri: GET /attraction/gugun
       * req: {sidoCode}
       * res: {guguns}
