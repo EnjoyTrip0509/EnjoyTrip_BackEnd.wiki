@@ -55,7 +55,7 @@
         * 토큰이 만료된 경우: status = 401 
         * 오류 발생: status = 500
 
-  6. access token 재발급 (BE 수정 필요)
+  6. access token 재발급 
       * req uri: POST /user/refresh
       * req: 
         * header: {refresh-token}
