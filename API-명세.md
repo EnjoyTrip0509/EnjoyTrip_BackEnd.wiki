@@ -4,36 +4,59 @@
       * req uri: POST /user/login
       * req: {id, password}
       * res: 
-        * 로그인 성공 : 
-          { userInfo: {id, name, email, joindate, isAdmin}, access-token, refresh-token, 
+        * 로그인 성공: { userInfo: {id, name, email, joindate, isAdmin}, access-token, refresh-token, 
  message: "success" }
-        * 가입하지 않은 사용자 : { message: "fail" }
-        * 오류 : {userInfo:{id, name, email, joindate, isAdmin}, access-token, refresh-token, message}
+        * 사용자 정보가 없는 경우: { message: "fail" }
+      * status: 
+        * 로그인 성공: status = 202
+        * 사용자 정보가 없는 경우: status = 202 
+        * 오류 발생: status = 500
   2. 회원가입
       * req uri: POST /user/join
       * req: {id, name, password, email}
-      * res: {message}
+      * res: 
+        * 회원가입 성공: { message: "success" }
+      * status: 
+        * 회원가입 성공: status = 202
+        * 오류 발생: status = 500
   3. 로그아웃
       * req uri: GET /user/logout/{userid}
       * req:
-      * res: {message}
+      * res:
+        * 로그아웃 성공:  { message: "success" }
+      * status: 
+        * 로그아웃 성공: status = 202
+        * 오류 발생: status = 500
   4. 회원 정보 상세 조회
       * req uri: GET /user/info/{userid}
       * req: 
-      * res: {userInfo:{id, name, email, joinDate}, message}
+      * res: 
+        * 조회 성공: {userInfo:{id, name, email, joinDate}, message: "success" }
+        * 토큰이 만료된 경우: { message: "fail" }
+      * status: 
+        * 조회 성공: status = 202
+        * 토큰이 만료된 경우: status = 401 
+        * 오류 발생: status = 500
   5. 회원 정보 수정 (BE 수정 필요)
       * req uri: PUT /user/modify
       * req: 
         * header: {access-token}
         * body: {id, name, password, email} 
-      * res: {userInfo, message}
+      * res: 
+        * 수정 성공: {userInfo, message}
+      * status: 
+        * 수정 성공: status = 202
+        * 오류 발생: status = 500
   6. access token 재발급 (BE 수정 필요)
       * req uri: POST /user/refresh
       * req: 
         * header: {refresh-token}
         * body: {id} 
-      * res: {access-token, message}
-
+      * res: 
+        * 갱신 성공: {access-token, message}
+      * status: 
+        * 갱신 성공: status = 202
+        * 사용 불가능한 토큰의 경우: status = 401
 ***
 
 * Address
