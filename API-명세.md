@@ -103,7 +103,7 @@
 * Attraction
 
   1. 위치 기반 관광지 검색 
-      * req uri: GET /attraction/search
+      * req uri: POST /attraction/search
       * req: {sidoCode, contentTypeId, gugunCode}
       * res: [{contentId, contentTypeId, title, addr1, firstImage, latitude, longitude} ... ]
   2. 관광지 상세 정보 조회
