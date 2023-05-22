@@ -109,4 +109,4 @@
   2. 관광지 상세 정보 조회
       * req uri: GET /attraction/{contentId}
       * req: 
-      * res: {contentId, contentTypeId, title, addr1, firstImage, latitude, longitude}
+      * res: {contentId, contentTypeId, title, addr1, firstImage, latitude, longitude, overview}
