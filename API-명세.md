@@ -110,3 +110,52 @@
       * req uri: GET /attraction/{contentId}
       * req: 
       * res: {contentId, contentTypeId, title, addr1, firstImage, latitude, longitude, overview}
+
+***
+
+* Plan
+
+  1. 사용자의 전체 여행 계획 목록 조회
+      * req uri: GET /plan/{userid}
+      * req: 
+        * header: {access-token}
+      * res: [{id, title, userId, addr1, startDate, endDate} ... ]
+  2. 여행 계획 추가
+      * req uri: POST /plan
+      * req: 
+        * header: {access-token}
+        * body: {title, userId, startDate, endDate}
+      * res: 
+  3. 여행 계획 삭제
+      * req uri: DELETE /plan/{planId}
+      * req: 
+        * header: {access-token} 
+      * res: 
+  4. 여행 계획 상세 조회
+      * req uri: GET /plan/view/{planId}
+      * req: 
+        * header: {access-token}
+      * res: {title, userId, startDate, endDate, locations: [{id, contentId, day, order, planId} ...]}
+  5. 여행 계획 일별 장소 조회
+      * req uri: GET /plan/view/{planId}/{day}
+      * req: 
+      * res: 
+        * header: {access-token}
+        * body: [{id, contentId, day, order, planId, attraction: { contentId, contentTypeId, title, addr1, firstImage, latitude, longitude, overview }}... ]
+  6. 여행 계획 수정
+      * req uri: PUT /plan
+      * req: 
+        * header: {access-token}
+        * body: {title, userId, startDate, endDate, locations: [{id, contentId, day, order, planId} ...]}
+      * res: 
+  7. 여행 계획에 장소 추가
+      * req uri: POST /plan/location
+      * req: 
+        * header: {access-token}
+        * body: {contentId, planId, day}
+      * res: 
+  8. 여행 계획에서 장소 삭제
+      * req uri: DELETE /plan/location/{locationId}
+      * req: 
+        * header: {access-token}
+      * res: 
