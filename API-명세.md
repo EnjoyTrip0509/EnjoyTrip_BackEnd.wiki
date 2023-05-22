@@ -120,42 +120,74 @@
       * req: 
         * header: {access-token}
       * res: [{id, title, userId, addr1, startDate, endDate} ... ]
+      * status: 
+        * 조회 성공: 202
+        * 토큰이 만료된 경우: 401 
+        * 오류 발생: 500
   2. 여행 계획 추가
       * req uri: POST /plan
       * req: 
         * header: {access-token}
         * body: {title, userId, startDate, endDate}
       * res: 
+      * status: 
+        * 조회 성공: 202
+        * 토큰이 만료된 경우: 401 
+        * 오류 발생: 500
   3. 여행 계획 삭제
       * req uri: DELETE /plan/{planId}
       * req: 
         * header: {access-token} 
       * res: 
+      * status: 
+        * 조회 성공: 202
+        * 토큰이 만료된 경우: 401 
+        * 오류 발생: 500
   4. 여행 계획 상세 조회
       * req uri: GET /plan/view/{planId}
       * req: 
         * header: {access-token}
       * res: {title, userId, startDate, endDate, locations: [{id, contentId, day, order, planId} ...]}
+      * status: 
+        * 조회 성공: 202
+        * 토큰이 만료된 경우: 401 
+        * 오류 발생: 500
   5. 여행 계획 일별 장소 조회
       * req uri: GET /plan/view/{planId}/{day}
       * req: 
       * res: 
         * header: {access-token}
         * body: [{id, contentId, day, order, planId, attraction: { contentId, contentTypeId, title, addr1, firstImage, latitude, longitude, overview }}... ]
+      * status: 
+        * 조회 성공: 202
+        * 토큰이 만료된 경우: 401 
+        * 오류 발생: 500
   6. 여행 계획 수정
       * req uri: PUT /plan
       * req: 
         * header: {access-token}
         * body: {title, userId, startDate, endDate, locations: [{id, contentId, day, order, planId} ...]}
       * res: 
+      * status: 
+        * 조회 성공: 202
+        * 토큰이 만료된 경우: 401 
+        * 오류 발생: 500
   7. 여행 계획에 장소 추가
       * req uri: POST /plan/location
       * req: 
         * header: {access-token}
         * body: {contentId, planId, day}
       * res: 
+      * status: 
+        * 조회 성공: 202
+        * 토큰이 만료된 경우: 401 
+        * 오류 발생: 500
   8. 여행 계획에서 장소 삭제
       * req uri: DELETE /plan/location/{locationId}
       * req: 
         * header: {access-token}
       * res: 
+      * status: 
+        * 조회 성공: 202
+        * 토큰이 만료된 경우: 401 
+        * 오류 발생: 500
