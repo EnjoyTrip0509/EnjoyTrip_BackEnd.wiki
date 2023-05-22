@@ -119,7 +119,7 @@
       * req uri: GET /plan/{userid}
       * req: 
         * header: {access-token}
-      * res: [{id, title, userId, addr1, startDate, endDate} ... ]
+      * res: [{id, title, userId, startDate, endDate} ... ]
       * status: 
         * 조회 성공: 202
         * 토큰이 만료된 경우: 401 
@@ -166,7 +166,7 @@
       * req uri: PUT /plan
       * req: 
         * header: {access-token}
-        * body: {title, userId, startDate, endDate, locations: [{id, contentId, day, order, planId} ...]}
+        * body: {id, title, userId, startDate, endDate, locations: [{id, contentId, day, order, planId} ...]}
       * res: 
       * status: 
         * 조회 성공: 202
