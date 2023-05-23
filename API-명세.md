@@ -110,6 +110,10 @@
       * req uri: GET /attraction/{contentId}
       * req: 
       * res: {contentId, contentTypeId, title, addr1, firstImage, latitude, longitude, overview}
+  3. 핫 플레이스 조회
+      * req uri: GET /attraction/hotplace
+      * req: 
+      * res: [{contentId, title, addr1, firstImage} ... ]
 
 ***
 
