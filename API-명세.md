@@ -104,7 +104,7 @@
 
   1. 위치 기반 관광지 검색 
       * req uri: POST /attraction/search
-      * req: {sidoCode, contentTypeId, gugunCode}
+      * req: {sidoCode, contentTypeId, gugunCode, pageNo}
       * res: [{contentId, contentTypeId, title, addr1, firstImage, latitude, longitude} ... ]
   2. 관광지 상세 정보 조회
       * req uri: GET /attraction/{contentId}
@@ -114,6 +114,10 @@
       * req uri: GET /attraction/hotplace
       * req: 
       * res: [{contentId, title, addr1, firstImage} ... ]
+  4. 관광지 검색 결과 개수 
+      * req uri: POST /attraction/search/count
+      * req: {sidoCode, contentTypeId, gugunCode}
+      * res: { 검색 결과 개수 }
 
 ***
 
